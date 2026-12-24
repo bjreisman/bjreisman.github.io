@@ -19,7 +19,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Require an approved profile
-        run: grep -qx 'draft: false' content/profile.md
+        run: |
+          grep -qx 'draft: false' content/profile.md
       - uses: withastro/action@v6
         with:
           node-version: 24
