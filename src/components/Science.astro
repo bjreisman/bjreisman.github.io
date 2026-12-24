@@ -1,0 +1,35 @@
+---
+interface Props { index: number }
+const { index } = Astro.props;
+---
+<svg width="54" height="54" viewBox="0 0 56 56" stroke="currentColor" fill="none" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  {index === 1 && <g>
+    <!-- Apoptotic bodies -->
+    {[[19,31,13],[39,17,9],[39,39,7],[15,10,4],[49,29,2.5],[28,49,2.5]].map(([x,y,r]) =>
+      <g><circle cx={x} cy={y} r={r}/>
+        {r>5 && <circle cx={x-1} cy={y+1} r={r*.48} fill="currentColor" fill-opacity=".18"/>}
+      </g>)}
+  </g>}
+  {index === 0 && <g transform="rotate(-34 28 28)">
+    <rect x="3" y="13" width="50" height="30" rx="15"/>
+    <path d="M17 17a11 11 0 0 0 0 22h22a11 11 0 0 0 0-22h-3q-2 0-2 3v9a2 2 0 0 1-4 0v-9q0-3-2-3h-3q-2 0-2 3v9a2 2 0 0 1-4 0v-9q0-3-2-3Z"/>
+    <path d="M12 37v-9a2 2 0 0 1 4 0v11m9 0v-6a2 2 0 0 1 4 0v6m9 0V27a2 2 0 0 1 4 0v11"/>
+  </g>}
+  {index === 2 && <g>
+    <!-- Diazirine ring with a terminal alkyne. -->
+    <g fill="currentColor" stroke="none" font-family="Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">
+      <text x="15" y="18">N</text>
+      <text x="33" y="18">N</text>
+    </g>
+    <path d="M20 13h8M20 16h8M18 20l6 10 6-10M5 30.57 14 35.77 24 30 34 35.77"/>
+    <!-- Wavy attachment mark perpendicular to the left bond. -->
+    <path transform="translate(5 30.57) rotate(-60)" d="M-7 0q1.75-3.5 3.5 0t3.5 0t3.5 0t3.5 0"/>
+    <path transform="translate(34 35.77) rotate(-30)" d="M0 0H23M12 -2.6H23M12 2.6H23"/>
+  </g>}
+  {index === 3 && <g>
+    <!-- Network inside a laboratory flask -->
+    <path d="M20 5H36M22 5V21L7 44Q4 50 11 50H45Q52 50 49 44L34 21V5M22 12H27M22 17H25"/>
+    <path d="M16 41L25 30 38 41ZM25 30L32 24"/>
+    {[[16,41],[25,30],[38,41],[32,24]].map(([x,y]) => <circle cx={x} cy={y} r="2.8" fill="var(--paper)"/>)}
+  </g>}
+</svg>

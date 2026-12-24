@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-21 -21 42 42" fill="none" stroke="#002D72" stroke-width="1.55">
+  <g id="pair"><ellipse rx="6" ry="19"/><ellipse rx="6" ry="19" transform="rotate(90)"/></g>
+  <use href="#pair" transform="rotate(22.5)"/>
+  <use href="#pair" transform="rotate(45)"/>
+  <use href="#pair" transform="rotate(67.5)"/>
+</svg>

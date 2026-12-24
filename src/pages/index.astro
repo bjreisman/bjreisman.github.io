@@ -1,0 +1,133 @@
+---
+import { Image } from 'astro:assets';
+import portrait from '../assets/portrait.jpeg';
+import Icon from '../components/Icon.astro';
+import Science from '../components/Science.astro';
+import Wave from '../components/Wave.astro';
+import '@fontsource-variable/source-serif-4/standard.css';
+import '@fontsource-variable/dm-sans/standard.css';
+import '../styles/site.css';
+
+import { Content as Biography, frontmatter as profile } from '../../content/profile.md';
+import { frontmatter as education } from '../../content/training.md';
+import { Content as Publications } from '../../content/publications.md';
+import { frontmatter as research } from '../../content/research.md';
+
+const { name, credentials, positions, formId, orcid, scholar, linkedin, github, contact, draft } = profile;
+if (formId && !/^[a-zA-Z0-9_-]+$/.test(formId)) {
+  throw new Error('Use only the public FormSubmit ID in profile.md.');
+}
+if (!draft && !formId) throw new Error('Activate the contact form before publishing.');
+const training: {
+  dates: string;
+  title: string;
+  institution: string;
+  detail?: string;
+  advisor?: string;
+  laboratory?: string;
+}[] = education.training;
+const interests: { title: string; question: string }[] = research.interests;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {draft && <meta name="robots" content="noindex,nofollow" />}
+    <link rel="icon" href="/mark.svg" />
+    <title>{name} | Oncology &amp; Cancer Research</title>
+  </head>
+  <body id="about">
+    <header>
+      <div class="wrap bar">
+        <nav aria-label="Main">
+          <a href="#about" aria-current="location">About</a>
+          <a href="#research">Research</a>
+          <a href="#training">Training</a>
+          <a href="#publications">Publications</a>
+          <a href="#contact">Contact <Icon name="mail"/></a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <section class="intro" aria-labelledby="name">
+        <div class="wrap hero">
+          <div class="copy">
+            <h1 id="name">{name} <small>{credentials}</small></h1>
+            <div class="positions">
+              {positions.map(({ title, institution }: { title: string; institution: string }) =>
+                <p><strong>{title}</strong> <span>{institution}</span></p>
+              )}
+            </div>
+            <div class="bio"><Biography /></div>
+            <div class="actions">
+              <a class="button" href="#publications">View publications <Icon name="down"/></a>
+              <a class="link" href={scholar}>Google Scholar <Icon name="external"/></a>
+              <a class="link" href={orcid}>ORCID <Icon name="external"/></a>
+              <a class="link" href={linkedin}>LinkedIn <Icon name="external"/></a>
+              <a class="link" href={github}>GitHub <Icon name="external"/></a>
+            </div>
+          </div>
+          <div class="portrait">
+            <Wave />
+            <Image src={portrait} alt={`Portrait of ${name}`} widths={[400, 800, 1122]} sizes="(max-width: 760px) 70vw, 380px" priority />
+          </div>
+        </div>
+      </section>
+      <section class="wrap block" id="research">
+        <h2>Research interests</h2>
+        <div class="interests">
+          {interests.map(({title, question}, index) => <article>
+            <Science index={index % 4}/><h3>{title}</h3><p>{question}</p>
+          </article>)}
+        </div>
+      </section>
+      <section class="wrap block" id="training">
+        <div class="bar">
+          <h2>Education &amp; Training</h2>
+          <a class="link" href="/Benjamin-Reisman-CV-Public.pdf" download>Download CV (PDF) <Icon name="down"/></a>
+        </div>
+        <dl>
+          {training.map(({ dates, title, institution, detail, advisor, laboratory }) => (
+            <div>
+              <dt>{dates}</dt>
+              <dd>
+                <h3>{title}</h3>
+                <p>{institution}</p>
+                {detail && <p>{detail}</p>}
+                {advisor && <p>Graduate advisor: {advisor}</p>}
+                {laboratory && <p>{laboratory}</p>}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+      <section class="wrap block" id="publications">
+        <div class="bar">
+          <h2>Selected publications</h2>
+          <a class="link" href={scholar}>Google Scholar <Icon name="external"/></a>
+        </div>
+        <Publications />
+      </section>
+      <section class="wrap block contact" id="contact">
+        <div>
+          <h2>Get in touch</h2>
+          <p>{contact}</p>
+          <p class="notice">For professional inquiries only. Please don’t include patient information or requests for medical advice.</p>
+        </div>
+        <form method="post" action={formId ? `https://formsubmit.co/${formId}` : undefined} aria-label="Professional inquiries">
+          <input type="hidden" name="_subject" value="Website inquiry | Benjamin Reisman" />
+          <input type="text" name="_honey" hidden tabindex="-1" autocomplete="off" />
+          <label>Name<input name="name" autocomplete="name" required maxlength="100" pattern=".*\S.*" /></label>
+          <label>Email<input name="email" type="email" autocomplete="email" required maxlength="254" /></label>
+          <label class="wide">Message<textarea name="message" rows="5" required maxlength="4000"></textarea></label>
+          <p class="wide notice" id="delivery">{formId
+            ? 'FormSubmit forwards your message by email and retains it for 30 days.'
+            : 'Preview only. Sending is disabled until email verification is complete.'}</p>
+          <button type="submit" class="button wide" disabled={!formId} aria-describedby="delivery">Send message <Icon name="right" /></button>
+        </form>
+      </section>
+    </main>
+    <footer class="wrap bar"><span>© {new Date().getFullYear()} {name}{draft && ' · Draft'}</span><a class="link" href="#about">Back to top <Icon name="up"/></a></footer>
+  </body>
+</html>

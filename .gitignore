@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.astro/
+.env*
+.DS_Store
+.wrangler/
+
+# Keep private CV exports out of Git
+*CV-Private.pdf

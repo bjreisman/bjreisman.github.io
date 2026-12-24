@@ -1,0 +1,16 @@
+---
+// Dotted Bézier curves form a fine mesh behind the photograph.
+const rows = Array.from({ length: 44 }, (_, i) => i / 43);
+---
+<svg class="wave" viewBox="0 0 850 560" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="fade">
+      <stop stop-color="currentColor" stop-opacity="0"/>
+      <stop offset=".23" stop-color="currentColor" stop-opacity=".52"/>
+      <stop offset="1" stop-color="currentColor" stop-opacity=".75"/>
+    </linearGradient>
+  </defs>
+  <g stroke="url(#fade)" stroke-width="1.6" stroke-linecap="round" stroke-dasharray=".1 7">
+    {rows.map(t => <path d={`M0 ${340+210*t} C210 ${620-310*t} 350 ${290+470*t} 560 ${260+130*t} S750 ${110+270*t} 850 ${15+260*t}`}/>)}
+  </g>
+</svg>
