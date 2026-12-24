@@ -9,7 +9,7 @@ This is the source for [bjreisman.github.io](https://bjreisman.github.io/). Webs
 
    | Change | File |
    | --- | --- |
-   | Browser tab title (`pageTitle`), name, role, biography, contact form ID, Google Scholar, ORCID, LinkedIn or GitHub links | [profile.md](content/profile.md) |
+   | Browser tab title (`pageTitle`), search and social preview description (`pageDescription`), name, role, biography, contact form ID, Google Scholar, ORCID, LinkedIn or GitHub links | [profile.md](content/profile.md) |
    | Research topics | [research.md](content/research.md) |
    | Education and training, newest first | [training.md](content/training.md) |
    | Selected papers | [publications.md](content/publications.md) |

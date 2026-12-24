@@ -1,6 +1,7 @@
 ---
 draft: false
 pageTitle: "Benjamin Reisman, MD, PhD"
+pageDescription: "Physician-scientist in training at Johns Hopkins studying chemical biology, cancer metabolism, cell death, and therapeutic response in acute myeloid leukemia."
 name: Benjamin Reisman
 credentials: MD, PhD
 positions:

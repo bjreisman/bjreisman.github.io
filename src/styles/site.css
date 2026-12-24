@@ -28,11 +28,6 @@ nav a:not(:last-child):hover { text-decoration: underline; text-underline-offset
 nav, .link, .button { font-size: .95rem; font-weight: 550; }
 nav { gap: clamp(24px, 3.1vw, 48px); }
 nav a { position: relative; padding-block: 9px; }
-nav a[aria-current] { color: var(--ink); }
-nav a[aria-current]::after {
-  content: ""; position: absolute; inset: auto 0 2px;
-  height: 2px; background: var(--spirit);
-}
 nav a:last-child {
   border: 1px solid var(--ink); color: var(--ink);
   padding: 8px 19px; border-radius: 6px;

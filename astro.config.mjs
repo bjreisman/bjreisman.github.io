@@ -2,7 +2,7 @@ import { cpSync } from 'node:fs';
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://bjreisman.github.io',
+  site: 'https://benjaminreisman.com',
   output: 'static',
   devToolbar: { enabled: false },
   integrations: [{

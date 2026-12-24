@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import portrait from '../assets/portrait.jpeg';
 import Icon from '../components/Icon.astro';
 import Science from '../components/Science.astro';
@@ -27,6 +27,9 @@ const training: {
   laboratory?: string;
 }[] = education.training;
 const interests: { title: string; question: string }[] = research.interests;
+const canonical = new URL('/', Astro.site);
+const sharePortrait = await getImage({ src: portrait, width: 800, format: 'jpeg' });
+const shareImage = new URL(sharePortrait.src, canonical);
 ---
 <!doctype html>
 <html lang="en">
@@ -36,12 +39,24 @@ const interests: { title: string; question: string }[] = research.interests;
     {draft && <meta name="robots" content="noindex,nofollow" />}
     <link rel="icon" href="/mark.svg" />
     <title>{profile.pageTitle}</title>
+    <meta name="description" content={profile.pageDescription} />
+    <link rel="canonical" href={canonical.href} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:title" content={profile.pageTitle} />
+    <meta property="og:description" content={profile.pageDescription} />
+    <meta property="og:image" content={shareImage.href} />
+    <meta property="og:image:alt" content={`Portrait of ${name}`} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={profile.pageTitle} />
+    <meta name="twitter:description" content={profile.pageDescription} />
+    <meta name="twitter:image" content={shareImage.href} />
   </head>
   <body id="about">
     <header>
       <div class="wrap bar">
         <nav aria-label="Main">
-          <a href="#about" aria-current="location">About</a>
+          <a href="#about">About</a>
           <a href="#research">Research</a>
           <a href="#training">Training</a>
           <a href="#publications">Publications</a>
@@ -117,6 +132,7 @@ const interests: { title: string; question: string }[] = research.interests;
         </div>
         <form method="post" action={formId ? `https://formsubmit.co/${formId}` : undefined} aria-label="Professional inquiries">
           <input type="hidden" name="_subject" value="Website inquiry | Benjamin Reisman" />
+          <input type="hidden" name="_next" value={new URL('/#contact', canonical).href} />
           <input type="text" name="_honey" hidden tabindex="-1" autocomplete="off" />
           <label>Name<input name="name" autocomplete="name" required maxlength="100" pattern=".*\S.*" /></label>
           <label>Email<input name="email" type="email" autocomplete="email" required maxlength="254" /></label>
