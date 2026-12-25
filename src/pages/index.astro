@@ -159,10 +159,7 @@ const shareImage = new URL(sharePortrait.src, canonical);
     <footer class="wrap bar">
       <span>© {new Date().getFullYear()} {name}{draft && ' · Draft'}</span>
       <a class="link" href="#about">Back to top <Icon name="up"/></a>
-      <details style="flex-basis: 100%;">
-        <summary>Privacy &amp; analytics</summary>
-        <p>This site uses <a href="https://umami.is/privacy" style="text-decoration: underline;">Umami Cloud</a> for cookieless website statistics, including visits, approximate location, referring sites and selected link clicks. Analytics data is processed in the US. Contact-form entries are not sent to analytics, and no advertising analytics are enabled. The tracker respects Do Not Track and Global Privacy Control signals where supported.</p>
-      </details>
+      <p style="flex-basis: 100%;">This website uses privacy-friendly, cookieless analytics (<a href="https://umami.is/privacy" style="text-decoration: underline;">Umami</a>) to understand site traffic.</p>
     </footer>
     <script is:inline>
       document.querySelectorAll('#publications li a').forEach((link) => {
