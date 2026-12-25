@@ -35,6 +35,17 @@ const shareImage = new URL(sharePortrait.src, canonical);
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <!-- Google Analytics: site usage only; advertising features disabled. -->
+    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-3LHB98W874"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-3LHB98W874', {
+        allow_google_signals: false,
+        allow_ad_personalization_signals: false
+      });
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     {draft && <meta name="robots" content="noindex,nofollow" />}
     <link rel="icon" href="/mark.svg" />
@@ -129,6 +140,7 @@ const shareImage = new URL(sharePortrait.src, canonical);
           <h2>Get in touch</h2>
           <p>{contact}</p>
           <p class="notice">For professional inquiries only. Please don’t include patient information or requests for medical advice.</p>
+          <p class="notice">This site uses Google Analytics and cookies to understand website traffic and link activity. Learn <a href="https://policies.google.com/technologies/partner-sites">how Google uses data from sites like this one</a>.</p>
         </div>
         <form method="post" action={formId ? `https://formsubmit.co/${formId}` : undefined} aria-label="Professional inquiries">
           <input type="hidden" name="_subject" value="Website inquiry | Benjamin Reisman" />
