@@ -51,6 +51,18 @@ const shareImage = new URL(sharePortrait.src, canonical);
     <meta name="twitter:title" content={profile.pageTitle} />
     <meta name="twitter:description" content={profile.pageDescription} />
     <meta name="twitter:image" content={shareImage.href} />
+    <!-- Privacy-conscious analytics: no cookies, no query strings, no user-supplied identifiers. -->
+    <script is:inline>
+      window.umamiPrivacyFilter = (type, payload) => {
+        if (navigator.globalPrivacyControl === true) return false;
+        if (payload.referrer) {
+          try { payload.referrer = new URL(payload.referrer).origin; }
+          catch { payload.referrer = ''; }
+        }
+        return payload;
+      };
+    </script>
+    <script is:inline defer src="https://cloud.umami.is/script.js" data-website-id="5ba7d667-d3c3-431c-97db-f1e6a969f01a" data-domains="benjaminreisman.com,www.benjaminreisman.com" data-exclude-search="true" data-exclude-hash="true" data-do-not-track="true" data-salt-rotation="daily" data-before-send="umamiPrivacyFilter" referrerpolicy="origin"></script>
   </head>
   <body id="about">
     <header>
@@ -77,7 +89,7 @@ const shareImage = new URL(sharePortrait.src, canonical);
             <div class="bio"><Biography /></div>
             <div class="actions">
               <a class="button" href="#publications">View publications <Icon name="down"/></a>
-              <a class="link" href={scholar}>Google Scholar <Icon name="external"/></a>
+              <a class="link" href={scholar} data-umami-event="Google Scholar link">Google Scholar <Icon name="external"/></a>
               <a class="link" href={orcid}>ORCID <Icon name="external"/></a>
               <a class="link" href={linkedin}>LinkedIn <Icon name="external"/></a>
               <a class="link" href={github}>GitHub <Icon name="external"/></a>
@@ -100,7 +112,7 @@ const shareImage = new URL(sharePortrait.src, canonical);
       <section class="wrap block" id="training">
         <div class="bar">
           <h2>Education &amp; Training</h2>
-          <a class="link" href="/Benjamin-Reisman-CV-Public.pdf" download>Download CV (PDF) <Icon name="down"/></a>
+          <a class="link" href="/Benjamin-Reisman-CV-Public.pdf" download data-umami-event="Download CV">Download CV (PDF) <Icon name="down"/></a>
         </div>
         <dl>
           {training.map(({ dates, title, institution, detail, advisor, laboratory }) => (
@@ -120,7 +132,7 @@ const shareImage = new URL(sharePortrait.src, canonical);
       <section class="wrap block" id="publications">
         <div class="bar">
           <h2>Selected publications</h2>
-          <a class="link" href={scholar}>Google Scholar <Icon name="external"/></a>
+          <a class="link" href={scholar} data-umami-event="Google Scholar link">Google Scholar <Icon name="external"/></a>
         </div>
         <Publications />
       </section>
@@ -144,6 +156,19 @@ const shareImage = new URL(sharePortrait.src, canonical);
         </form>
       </section>
     </main>
-    <footer class="wrap bar"><span>© {new Date().getFullYear()} {name}{draft && ' · Draft'}</span><a class="link" href="#about">Back to top <Icon name="up"/></a></footer>
+    <footer class="wrap bar">
+      <span>© {new Date().getFullYear()} {name}{draft && ' · Draft'}</span>
+      <a class="link" href="#about">Back to top <Icon name="up"/></a>
+      <details style="flex-basis: 100%;">
+        <summary>Privacy &amp; analytics</summary>
+        <p>This site uses <a href="https://umami.is/privacy" style="text-decoration: underline;">Umami Cloud</a> for cookieless website statistics, including visits, approximate location, referring sites and selected link clicks. Analytics data is processed in the US. Contact-form entries are not sent to analytics, and no advertising analytics are enabled. The tracker respects Do Not Track and Global Privacy Control signals where supported.</p>
+      </details>
+    </footer>
+    <script is:inline>
+      document.querySelectorAll('#publications li a').forEach((link) => {
+        link.setAttribute('data-umami-event', 'Publication link');
+        link.setAttribute('data-umami-event-publication', link.textContent.trim());
+      });
+    </script>
   </body>
 </html>
